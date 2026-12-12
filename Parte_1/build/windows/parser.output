@@ -1,0 +1,276 @@
+Terminals unused in grammar
+
+    INVALID
+
+
+Grammar
+
+    0 $accept: input $end
+
+    1 input: ε
+    2      | input line
+
+    3 line: expression NEWLINE
+    4     | error NEWLINE
+
+    5 expression: NUMBER
+    6           | '(' expression ')'
+    7           | expression '+' expression
+    8           | expression '-' expression
+    9           | expression '*' expression
+   10           | expression '/' expression
+   11           | expression '!'
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '!' (33) 11
+    '(' (40) 6
+    ')' (41) 6
+    '*' (42) 9
+    '+' (43) 7
+    '-' (45) 8
+    '/' (47) 10
+    error (256) 4
+    NUMBER <Natural> (258) 5
+    NEWLINE (259) 3 4
+    INVALID (260)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (13)
+        on left: 0
+    input (14)
+        on left: 1 2
+        on right: 0 2
+    line (15)
+        on left: 3 4
+        on right: 2
+    expression <Natural> (16)
+        on left: 5 6 7 8 9 10 11
+        on right: 3 6 7 8 9 10 11
+
+
+State 0
+
+    0 $accept: • input $end
+
+    $default  reduce using rule 1 (input)
+
+    input  go to state 1
+
+
+State 1
+
+    0 $accept: input • $end
+    2 input: input • line
+
+    $end    shift, and go to state 2
+    error   shift, and go to state 3
+    NUMBER  shift, and go to state 4
+    '('     shift, and go to state 5
+
+    line        go to state 6
+    expression  go to state 7
+
+
+State 2
+
+    0 $accept: input $end •
+
+    $default  accept
+
+
+State 3
+
+    4 line: error • NEWLINE
+
+    NEWLINE  shift, and go to state 8
+
+
+State 4
+
+    5 expression: NUMBER •
+
+    $default  reduce using rule 5 (expression)
+
+
+State 5
+
+    6 expression: '(' • expression ')'
+
+    NUMBER  shift, and go to state 4
+    '('     shift, and go to state 5
+
+    expression  go to state 9
+
+
+State 6
+
+    2 input: input line •
+
+    $default  reduce using rule 2 (input)
+
+
+State 7
+
+    3 line: expression • NEWLINE
+    7 expression: expression • '+' expression
+    8           | expression • '-' expression
+    9           | expression • '*' expression
+   10           | expression • '/' expression
+   11           | expression • '!'
+
+    NEWLINE  shift, and go to state 10
+    '+'      shift, and go to state 11
+    '-'      shift, and go to state 12
+    '*'      shift, and go to state 13
+    '/'      shift, and go to state 14
+    '!'      shift, and go to state 15
+
+
+State 8
+
+    4 line: error NEWLINE •
+
+    $default  reduce using rule 4 (line)
+
+
+State 9
+
+    6 expression: '(' expression • ')'
+    7           | expression • '+' expression
+    8           | expression • '-' expression
+    9           | expression • '*' expression
+   10           | expression • '/' expression
+   11           | expression • '!'
+
+    '+'  shift, and go to state 11
+    '-'  shift, and go to state 12
+    '*'  shift, and go to state 13
+    '/'  shift, and go to state 14
+    '!'  shift, and go to state 15
+    ')'  shift, and go to state 16
+
+
+State 10
+
+    3 line: expression NEWLINE •
+
+    $default  reduce using rule 3 (line)
+
+
+State 11
+
+    7 expression: expression '+' • expression
+
+    NUMBER  shift, and go to state 4
+    '('     shift, and go to state 5
+
+    expression  go to state 17
+
+
+State 12
+
+    8 expression: expression '-' • expression
+
+    NUMBER  shift, and go to state 4
+    '('     shift, and go to state 5
+
+    expression  go to state 18
+
+
+State 13
+
+    9 expression: expression '*' • expression
+
+    NUMBER  shift, and go to state 4
+    '('     shift, and go to state 5
+
+    expression  go to state 19
+
+
+State 14
+
+   10 expression: expression '/' • expression
+
+    NUMBER  shift, and go to state 4
+    '('     shift, and go to state 5
+
+    expression  go to state 20
+
+
+State 15
+
+   11 expression: expression '!' •
+
+    $default  reduce using rule 11 (expression)
+
+
+State 16
+
+    6 expression: '(' expression ')' •
+
+    $default  reduce using rule 6 (expression)
+
+
+State 17
+
+    7 expression: expression • '+' expression
+    7           | expression '+' expression •
+    8           | expression • '-' expression
+    9           | expression • '*' expression
+   10           | expression • '/' expression
+   11           | expression • '!'
+
+    '*'  shift, and go to state 13
+    '/'  shift, and go to state 14
+    '!'  shift, and go to state 15
+
+    $default  reduce using rule 7 (expression)
+
+
+State 18
+
+    7 expression: expression • '+' expression
+    8           | expression • '-' expression
+    8           | expression '-' expression •
+    9           | expression • '*' expression
+   10           | expression • '/' expression
+   11           | expression • '!'
+
+    '*'  shift, and go to state 13
+    '/'  shift, and go to state 14
+    '!'  shift, and go to state 15
+
+    $default  reduce using rule 8 (expression)
+
+
+State 19
+
+    7 expression: expression • '+' expression
+    8           | expression • '-' expression
+    9           | expression • '*' expression
+    9           | expression '*' expression •
+   10           | expression • '/' expression
+   11           | expression • '!'
+
+    '!'  shift, and go to state 15
+
+    $default  reduce using rule 9 (expression)
+
+
+State 20
+
+    7 expression: expression • '+' expression
+    8           | expression • '-' expression
+    9           | expression • '*' expression
+   10           | expression • '/' expression
+   10           | expression '/' expression •
+   11           | expression • '!'
+
+    '!'  shift, and go to state 15
+
+    $default  reduce using rule 10 (expression)

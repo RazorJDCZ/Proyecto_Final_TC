@@ -1,0 +1,197 @@
+{
+  "sigma": [
+    "0"
+  ],
+  "gamma": [
+    "$",
+    "S0",
+    "A",
+    "B",
+    "A1",
+    "U0",
+    "A2",
+    "0"
+  ],
+  "Q": [
+    "qinicio",
+    "qbucle",
+    "qacepta"
+  ],
+  "qinicial": "qinicio",
+  "F": [
+    "qacepta"
+  ],
+  "inicial_gcl": "S0",
+  "delta": [
+    {
+      "desde": "qinicio",
+      "lee": "ε",
+      "pop": "ε",
+      "push": [
+        "S0",
+        "$"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "S0",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "S0",
+      "push": [
+        "B",
+        "A1"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "S0",
+      "push": [
+        "B",
+        "A"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "S0",
+      "push": [
+        "B",
+        "B"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "S0",
+      "push": [
+        "A",
+        "B"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "S0",
+      "push": [
+        "U0",
+        "U0"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A",
+      "push": [
+        "B",
+        "A2"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A",
+      "push": [
+        "B",
+        "A"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A",
+      "push": [
+        "B",
+        "B"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A",
+      "push": [
+        "A",
+        "B"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A",
+      "push": [
+        "U0",
+        "U0"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "B",
+      "push": [
+        "U0",
+        "U0"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A1",
+      "push": [
+        "A",
+        "B"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "U0",
+      "push": [
+        "0"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "A2",
+      "push": [
+        "A",
+        "B"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "0",
+      "pop": "0",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "$",
+      "push": [],
+      "hacia": "qacepta"
+    }
+  ]
+}

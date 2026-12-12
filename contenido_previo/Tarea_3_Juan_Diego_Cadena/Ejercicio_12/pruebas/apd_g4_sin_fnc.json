@@ -1,0 +1,144 @@
+{
+  "sigma": [
+    "a",
+    "+",
+    "*",
+    "(",
+    ")"
+  ],
+  "gamma": [
+    "$",
+    "E",
+    "T",
+    "F",
+    "a",
+    "+",
+    "*",
+    "(",
+    ")"
+  ],
+  "Q": [
+    "qinicio",
+    "qbucle",
+    "qacepta"
+  ],
+  "qinicial": "qinicio",
+  "F": [
+    "qacepta"
+  ],
+  "inicial_gcl": "E",
+  "delta": [
+    {
+      "desde": "qinicio",
+      "lee": "ε",
+      "pop": "ε",
+      "push": [
+        "E",
+        "$"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "E",
+      "push": [
+        "E",
+        "+",
+        "T"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "E",
+      "push": [
+        "T"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "T",
+      "push": [
+        "T",
+        "*",
+        "F"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "T",
+      "push": [
+        "F"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "F",
+      "push": [
+        "(",
+        "E",
+        ")"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "F",
+      "push": [
+        "a"
+      ],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "a",
+      "pop": "a",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "+",
+      "pop": "+",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "*",
+      "pop": "*",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "(",
+      "pop": "(",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": ")",
+      "pop": ")",
+      "push": [],
+      "hacia": "qbucle"
+    },
+    {
+      "desde": "qbucle",
+      "lee": "ε",
+      "pop": "$",
+      "push": [],
+      "hacia": "qacepta"
+    }
+  ]
+}
