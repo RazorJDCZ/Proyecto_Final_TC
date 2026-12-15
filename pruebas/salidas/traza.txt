@@ -1,0 +1,40 @@
+Next token is token INT
+Next token is token MAIN
+Next token is token '('
+Next token is token ')'
+Next token is token '{'
+Reducing stack by rule 1 (line 198):
+Reducing stack by rule 3 (line 206):
+Next token is token INT
+Reducing stack by rule 16 (line 249):
+   $1 = token INT
+Next token is token ID
+Next token is token '='
+Next token is token LIT_ENTERO
+Reducing stack by rule 20 (line 256):
+   $1 = token LIT_ENTERO
+Next token is token ';'
+Reducing stack by rule 6 (line 215):
+   $1 = nterm tipo
+   $2 = token ID
+   $3 = token '='
+   $4 = nterm expr
+   $5 = token ';'
+Reducing stack by rule 4 (line 207):
+   $1 = nterm sents
+   $2 = nterm sent
+Next token is token RETURN
+Next token is token LIT_ENTERO
+Next token is token ';'
+Next token is token '}'
+Reducing stack by rule 2 (line 198):
+   $1 = token INT
+   $2 = token MAIN
+   $3 = token '('
+   $4 = token ')'
+   $5 = token '{'
+   $6 = nterm $@1
+   $7 = nterm sents (3.1-4.0: )
+   $8 = token RETURN
+   $9 = token LIT_ENTERO
+   $10 = token ';'

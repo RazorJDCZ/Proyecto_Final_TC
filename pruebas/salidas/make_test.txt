@@ -1,0 +1,61 @@
+== Calculadoras
+  OK    calc_bin < bin.txt
+  OK    calc_rom < rom.txt
+
+== cpp2py (programas válidos)
+  OK    01_ejemplo1_if_else_division.cpp: C++ -> Python -> C++
+  OK    02_ejemplo2_while_factorial.cpp: C++ -> Python -> C++
+  OK    03_ejemplo3_else_if_logicos.cpp: C++ -> Python -> C++
+  OK    04_ejemplo4_else_colgante.cpp: C++ -> Python -> C++
+  OK    05_tres_niveles_if_else.cpp: C++ -> Python -> C++
+  OK    06_while_anidados.cpp: C++ -> Python -> C++
+  OK    07_else_colgante_while.cpp: C++ -> Python -> C++
+  OK    08_factorial.cpp: C++ -> Python -> C++
+  OK    09_division_entera_real.cpp: C++ -> Python -> C++
+  OK    10_precedencia.cpp: C++ -> Python -> C++
+  OK    11_booleanos.cpp: C++ -> Python -> C++
+  OK    12_conversiones.cpp: C++ -> Python -> C++
+  OK    13_bloques_y_comentarios.cpp: C++ -> Python -> C++
+  OK    14_nombres_reservados_python.cpp: C++ -> Python -> C++
+  OK    15_formato_double.cpp: C++ -> Python -> C++
+
+== py2cpp (programas válidos)
+  OK    01_ejemplo1_if_else_division.py: Python -> C++
+  OK    02_ejemplo2_while_factorial.py: Python -> C++
+  OK    03_ejemplo3_elif_logicos.py: Python -> C++
+  OK    04_ejemplo4_else_colgante.py: Python -> C++
+  OK    05_tres_niveles_elif.py: Python -> C++
+  OK    06_while_anidados_alcance.py: Python -> C++
+  OK    07_primera_asignacion_en_if.py: Python -> C++
+  OK    08_factorial.py: Python -> C++
+  OK    09_division_negativos.py: Python -> C++
+  OK    10_booleanos_precedencia.py: Python -> C++
+  OK    11_lexico_python.py: Python -> C++
+  OK    12_nombres_reservados_cpp.py: Python -> C++
+  OK    13_conversiones.py: Python -> C++
+  OK    14_dedent_al_final_sin_salto.py: Python -> C++
+
+== Errores léxicos, sintácticos y semánticos
+  OK    e01_lexico_caracter.cpp: error léxico en línea 6: carácter no válido '@'
+  OK    e02_lexico_cadena_sin_cerrar.cpp: error léxico en línea 6: cadena sin cerrar
+  OK    e03_lexico_comentario_sin_cerrar.cpp: error léxico en línea 7: comentario /* sin cerrar
+  OK    e04_sintactico_falta_punto_y_coma.cpp: error sintáctico en línea 7: no se esperaba 'cout'
+  OK    e05_sintactico_for.cpp: error sintáctico en línea 6: no se esperaba '('
+  OK    e06_semantico_no_declarada.cpp: error semántico en línea 7: la variable 'b' no está declarada
+  OK    e07_semantico_redeclaracion.cpp: error semántico en línea 8: la variable 'a' ya fue declarada
+  OK    e08_semantico_factorial_double.cpp: error semántico en línea 7: factorial requiere un entero, no un real
+  OK    e09_semantico_fuera_de_bloque.cpp: error semántico en línea 9: la variable 'dentro' no está declarada
+  OK    e10_semantico_sin_asignar.cpp: error semántico en línea 7: la variable 'a' se usa sin haberle asignado un valor
+  OK    e11_semantico_cadena_en_variable.cpp: error semántico en línea 6: una cadena solo puede aparecer en cout
+  OK    e01_lexico_caracter.py: error léxico en línea 3: carácter no válido '$'
+  OK    e02_lexico_sangria_inconsistente.py: error léxico en línea 5: la sangría no coincide con ningún bloque abierto
+  OK    e03_lexico_cadena_sin_cerrar.py: error léxico en línea 2: cadena sin cerrar
+  OK    e04_sintactico_falta_dos_puntos.py: error sintáctico en línea 3: no se esperaba el fin de la línea
+  OK    e05_sintactico_sangria_inesperada.py: error sintáctico en línea 3: no se esperaba una sangría
+  OK    e06_semantico_sin_asignar.py: error semántico en línea 3: la variable 'z' se usa antes de asignarle un valor
+  OK    e07_semantico_cambio_de_tipo.py: error semántico en línea 4: la variable 'x' es entero y se le asigna un valor real
+  OK    e08_semantico_factorial_float.py: error semántico en línea 3: factorial requiere un entero, no un real
+  OK    e09_semantico_cadena_en_variable.py: error semántico en línea 2: una cadena solo puede aparecer en print
+  OK    e10_semantico_factorial_sin_import.py: error semántico en línea 2: factorial se usa sin 'from math import factorial'
+
+52 de 52 pruebas pasaron.
