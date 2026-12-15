@@ -1,0 +1,7 @@
+build/
+calc_bin
+calc_rom
+cpp2py
+py2cpp
+pruebas/salidas/
+__pycache__/
