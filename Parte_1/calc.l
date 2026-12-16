@@ -10,6 +10,7 @@
 #include "calc.tab.hpp"
 
 void anotar_error(const std::string& mensaje);   /* definida en calc.y */
+Expresion* crear_literal(Numero valor, const char* lexema);
 
 static bool hay_texto = false;   /* la línea actual tiene algo escrito */
 #define YY_USER_ACTION hay_texto = true;
@@ -22,8 +23,8 @@ ROMANO   M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})
 
 %%
 
-<BINARIO>[01]+      { yylval.num = new Numero(normalizar(yytext)); return NUMERO; }
-<ROMANO>{ROMANO}    { yylval.num = new Numero(desde_entero(romano_a_entero(yytext))); return NUMERO; }
+<BINARIO>[01]+      { yylval.expresion = crear_literal(normalizar(yytext), yytext); return NUMERO; }
+<ROMANO>{ROMANO}    { yylval.expresion = crear_literal(desde_entero(romano_a_entero(yytext)), yytext); return NUMERO; }
 
 [A-Za-z0-9_]+       {
                       /* Cualquier otra palabra es un número mal formado: IIII, VX, IC, 102...

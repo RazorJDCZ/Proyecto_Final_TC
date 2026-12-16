@@ -1,6 +1,8 @@
 build/
 calc_bin
 calc_rom
+/arbol_bin.txt
+/arbol_rom.txt
 cpp2py
 py2cpp
 pruebas/salidas/
