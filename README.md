@@ -48,7 +48,7 @@ make
 make test
 ```
 
-La batería completa debe terminar con `52 de 52 pruebas pasaron.` Prepara el directorio de la demo, define los dos archivos de ejemplo y compila el C++ original.
+La batería completa debe terminar con `55 de 55 pruebas pasaron.` Prepara el directorio de la demo, define los dos archivos de ejemplo y compila el C++ original.
 
 ```sh
 demo_dir=build/demo

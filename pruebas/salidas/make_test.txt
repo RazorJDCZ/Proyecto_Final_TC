@@ -1,3 +1,5 @@
+python3 pruebas/correr_pruebas.py
+
 == Calculadoras
   OK    calc_bin < bin.txt
   OK    calc_rom < rom.txt
@@ -18,6 +20,7 @@
   OK    13_bloques_y_comentarios.cpp: C++ -> Python -> C++
   OK    14_nombres_reservados_python.cpp: C++ -> Python -> C++
   OK    15_formato_double.cpp: C++ -> Python -> C++
+  OK    16_demo_presentacion.cpp: C++ -> Python -> C++
 
 == py2cpp (programas válidos)
   OK    01_ejemplo1_if_else_division.py: Python -> C++
@@ -34,6 +37,8 @@
   OK    12_nombres_reservados_cpp.py: Python -> C++
   OK    13_conversiones.py: Python -> C++
   OK    14_dedent_al_final_sin_salto.py: Python -> C++
+  OK    15_formato_double.py: Python -> C++
+  OK    16_demo_presentacion.py: Python -> C++
 
 == Errores léxicos, sintácticos y semánticos
   OK    e01_lexico_caracter.cpp: error léxico en línea 6: carácter no válido '@'
@@ -58,4 +63,4 @@
   OK    e09_semantico_cadena_en_variable.py: error semántico en línea 2: una cadena solo puede aparecer en print
   OK    e10_semantico_factorial_sin_import.py: error semántico en línea 2: factorial se usa sin 'from math import factorial'
 
-52 de 52 pruebas pasaron.
+55 de 55 pruebas pasaron.

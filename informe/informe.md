@@ -463,6 +463,10 @@ a // b   ⟶   a / b - (a / b * b != a && (a < 0) != (b < 0))
 
 **Impresión.** `print(e)` se traduce como `cout << e << endl;`, salvo que `e` sea `bool`:
 `print(True)` imprime `True`, así que se traduce `cout << (e ? "True" : "False") << endl;`.
+Si el programa imprime algún `float`, el traductor agrega `cout.precision(15);` al inicio de
+`main`: `cout` usa 6 cifras significativas por omisión y Python todas las necesarias, así que
+`print(1234567.5)` saldría `1.23457e+06`, una diferencia relativa de 2·10⁻⁶, mayor que la
+tolerancia de 10⁻⁶ del enunciado. Con 15 cifras la diferencia queda por debajo de 10⁻¹⁴.
 
 **Conversiones.** `int(e)`, `float(e)` y `bool(e)` se traducen como `(long long)(e)`,
 `(double)(e)` y `(bool)(e)`. `int()` de Python y la conversión de C++ truncan hacia cero.
@@ -643,9 +647,11 @@ con la **tabla de símbolos** de las acciones semánticas.
   el error esperado (por ejemplo `// ERROR: semántico 7`). El traductor debe imprimir
   `error semántico en línea 7: …` en lugar de una traducción.
 
-Las salidas se comparan línea por línea. Un número real se compara con 6 cifras
-significativas, que es lo que imprime `cout`; así `3` coincide con `3.0` y `0.333333` con
-`0.3333333333333333`, como permite el enunciado.
+Las salidas se comparan línea por línea; dos números reales pueden diferir en el formato
+(`3` frente a `3.0`). Cuando el original es Python se usa el criterio del enunciado:
+diferencia relativa menor que 10⁻⁶. Cuando el original es C++ se comparan 6 cifras
+significativas, porque el propio `cout` del original ya redondea a 6 cifras (`123456.789`
+sale `123457`) y ninguna traducción puede recuperar las cifras que el original no imprimió.
 
 | Programa | Qué prueba |
 | --- | --- |
@@ -660,7 +666,8 @@ significativas, que es lo que imprime `cout`; así `3` coincide con `3.0` y `0.3
 | `cpp/12`, `python/13` | conversiones implícitas (C++) y explícitas `int()`, `float()`, `bool()` |
 | `cpp/13`, `python/11` | comentarios, bloques vacíos (`pass`), sentencia vacía, else if en cadena, bloques de una línea, comillas simples |
 | `cpp/14`, `python/12` | nombres reservados del otro lenguaje |
-| `cpp/15` | formato de los `double` |
+| `cpp/15`, `python/15` | formato de los `double` (en Python → C++, `cout.precision(15)`) |
+| `cpp/16`, `python/16` | programa de la demo: if-else anidados, while y factorial |
 | `python/07`, `python/14` | primera asignación dentro de if/else; varios DEDENT al final sin salto de línea |
 | `cpp/errores` (11), `python/errores` (10) | errores léxicos (carácter inválido, cadena o comentario sin cerrar, sangría inconsistente), sintácticos (falta `;` o `:`, `for`, sangría inesperada) y semánticos (sin declarar, sin asignar, redeclaración, fuera de su bloque, cambio de tipo, factorial de real, cadena en variable, factorial sin importar) |
 

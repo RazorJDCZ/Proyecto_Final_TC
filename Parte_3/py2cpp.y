@@ -24,6 +24,7 @@ enum { C_OR = 1, C_AND, C_IGUAL, C_REL, C_SUMA, C_MULT, C_UNARIO };
 static std::map<std::string, Tipo> tabla;    /* tipo de cada variable (el de su primera asignación) */
 static std::vector<std::string> orden;       /* variables en orden de aparición, para declararlas */
 static bool importa_factorial = false;
+static bool imprime_real = false;           /* algún print recibe un float */
 static std::string traduccion;
 
 /* Un nombre válido en Python puede ser palabra reservada en C++: se le agrega "_". */
@@ -119,8 +120,11 @@ static Expr* convertir(const Expr* e, Tipo destino, int linea) {
     return nueva_expr("(" + tipo_cpp(destino) + ")(" + e->codigo + ")", destino, C_UNARIO);
 }
 
-/* print(True) imprime True y cout << true imprime 1: se usa el operador ?: */
+/* print(True) imprime True y cout << true imprime 1: se usa el operador ?:
+   Un float lo imprime Python con todas sus cifras y cout solo con 6
+   (1234567.5 sale 1.23457e+06); por eso main fija cout.precision(15). */
 static std::string imprimir(const Expr* e) {
+    if (e->tipo == REAL) imprime_real = true;
     if (e->tipo == BOOLEANO) return "cout << (" + e->codigo + " ? \"True\" : \"False\") << endl;\n";
     return "cout << " + parentesis(e, C_SUMA) + " << endl;\n";
 }
@@ -168,6 +172,7 @@ programa
           traduccion = "#include <iostream>\n#include \"factorial.h\"\nusing namespace std;\n\nint main() {\n";
           for (const std::string& nombre : orden)
               traduccion += "    " + tipo_cpp(tabla[nombre]) + " " + nombre_cpp(nombre) + " = " + valor_inicial(tabla[nombre]) + ";\n";
+          if (imprime_real) traduccion += "    cout.precision(15);\n";
           traduccion += indentar(*$2) + "    return 0;\n}\n";
       }
     ;

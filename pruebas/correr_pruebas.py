@@ -40,10 +40,15 @@ def compilar_y_ejecutar(fuente, ejecutable):
     return correr([str(ejecutable)])[1]
 
 
-def misma_salida(a, b):
-    """Iguales línea por línea. Un número real se compara con 6 cifras
-    significativas, que es lo que imprime cout (así 3 == 3.0 y
-    0.333333 == 0.3333333333333333)."""
+def misma_salida(a, b, estricta=False):
+    """Iguales línea por línea; dos números reales pueden diferir en el formato.
+
+    estricta=False (programas C++ originales): se comparan con 6 cifras
+    significativas, porque el propio cout del original solo imprime 6
+    (123456.789 sale 123457), así que 0.333333 == 0.3333333333333333.
+    estricta=True (programas Python originales): el criterio del enunciado,
+    diferencia relativa menor que 1e-6 (3 == 3.0, pero 1.23457e+06 != 1234567.5).
+    """
     la, lb = a.splitlines(), b.splitlines()
     if len(la) != len(lb):
         return False
@@ -51,9 +56,13 @@ def misma_salida(a, b):
         if x == y:
             continue
         try:
-            if "%.6g" % float(x) != "%.6g" % float(y):
-                return False
+            fx, fy = float(x), float(y)
         except ValueError:
+            return False
+        if estricta:
+            if abs(fx - fy) > 1e-6 * max(abs(fx), abs(fy)):
+                return False
+        elif "%.6g" % fx != "%.6g" % fy:
             return False
     return True
 
@@ -97,7 +106,7 @@ def probar_python(fuente):
         return False, f"{fuente.name}: py2cpp falló: {cpp.strip()}"
     traducida = compilar_y_ejecutar(SALIDAS / f"{nombre}.cpp", SALIDAS / f"{nombre}.bin")
     (SALIDAS / f"{nombre}.salida").write_text(original, encoding="utf-8")
-    ok = misma_salida(original, traducida)
+    ok = misma_salida(original, traducida, estricta=True)
     detalle = f"{fuente.name}: Python -> C++"
     if not ok:
         detalle += f"\n  Python:\n{original}\n  C++:\n{traducida}"
